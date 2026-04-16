@@ -1,561 +1,195 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>GrowHome — Smart Home Gardening for Food Self-Sufficiency</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VERDANT — The Gardening Academy & Premium Supply</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,300;1,600&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+
 <style>
-  /* ── RESET & BASE ──────────────────────────── */
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --green:   #2D5A27;
-    --green-l: #3d7a35;
-    --green-xl:#eef5ec;
-    --gold:    #D4AF37;
-    --gold-d:  #b8941e;
-    --bg:      #F9F9F9;
-    --cream:   #FDF8F0;
-    --text:    #1e2a1a;
-    --muted:   #5a6b55;
-    --radius:  14px;
-    --ff-head: 'Playfair Display', Georgia, serif;
-    --ff-body: 'DM Sans', sans-serif;
-    --shadow:  0 4px 24px rgba(45,90,39,.10);
-  }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: var(--ff-body);
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.65;
-    overflow-x: hidden;
-  }
-  a { color: inherit; text-decoration: none; }
-  img { display: block; max-width: 100%; }
+/* ═══════════════════════════════════════════════
+   DESIGN TOKENS & RESET
+═══════════════════════════════════════════════ */
+:root {
+  --obsidian: #081C15;
+  --obsidian-mid: #0D2818;
+  --gold: #FFD700;
+  --gold-glow: rgba(255,215,0,0.3);
+  --glass: rgba(13,40,24,0.7);
+  --white: #FFFFFF;
+  --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
 
-  /* ── UTILITIES ─────────────────────────────── */
-  .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-  .btn-gold {
-    display: inline-block;
-    background: var(--gold);
-    color: #1a1200;
-    font-family: var(--ff-body);
-    font-weight: 500;
-    font-size: .95rem;
-    letter-spacing: .04em;
-    padding: 14px 30px;
-    border-radius: 50px;
-    border: none;
-    cursor: pointer;
-    transition: background .22s, transform .18s, box-shadow .22s;
-    box-shadow: 0 4px 14px rgba(212,175,55,.35);
-    white-space: nowrap;
-  }
-  .btn-gold:hover {
-    background: var(--gold-d);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 22px rgba(212,175,55,.45);
-  }
-  .btn-outline {
-    display: inline-block;
-    border: 2px solid var(--green);
-    color: var(--green);
-    font-family: var(--ff-body);
-    font-weight: 500;
-    font-size: .9rem;
-    padding: 11px 26px;
-    border-radius: 50px;
-    cursor: pointer;
-    transition: background .2s, color .2s;
-  }
-  .btn-outline:hover { background: var(--green); color: #fff; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body {
+  font-family:'Outfit',sans-serif;
+  background:var(--obsidian);
+  color:var(--white);
+  line-height:1.6;
+  overflow-x:hidden;
+}
 
-  /* ── NAV ───────────────────────────────────── */
-  nav {
-    position: sticky; top: 0; z-index: 100;
-    background: rgba(249,249,249,.92);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(45,90,39,.09);
-    padding: 14px 0;
-  }
-  .nav-inner {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 16px;
-  }
-  .nav-logo {
-    font-family: var(--ff-head);
-    font-size: 1.35rem;
-    font-weight: 700;
-    color: var(--green);
-    display: flex; align-items: center; gap: 8px;
-  }
-  .nav-logo .leaf { font-size: 1.5rem; }
+/* ═══════════════════════════════════════════════
+   FIXED NAVIGATION (NO OVERLAP)
+═══════════════════════════════════════════════ */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 10000;
+  padding: 20px 5%;
+  background: rgba(8, 28, 21, 0.95);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255,215,0,0.1);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.logo { font-family:'Cormorant Garamond',serif; font-size: 24px; font-weight: 700; color: var(--gold); letter-spacing: 2px; }
+.nav-links { display: flex; gap: 30px; }
+.nav-links a { color: var(--white); text-decoration: none; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; transition: 0.3s; cursor: pointer; }
+.nav-links a:hover, .nav-links a.active { opacity: 1; color: var(--gold); }
 
-  /* ── HERO ──────────────────────────────────── */
-  .hero {
-    position: relative;
-    background: linear-gradient(145deg, #1b3d18 0%, #2D5A27 45%, #3d7a35 100%);
-    color: #fff;
-    padding: 90px 20px 80px;
-    overflow: hidden;
-    text-align: center;
-  }
-  .hero::before {
-    content: '';
-    position: absolute; inset: 0;
-    background-image:
-      radial-gradient(circle at 15% 30%, rgba(212,175,55,.12) 0%, transparent 55%),
-      radial-gradient(circle at 85% 75%, rgba(212,175,55,.08) 0%, transparent 50%);
-    pointer-events: none;
-  }
-  /* floating leaf blobs */
-  .hero-blob {
-    position: absolute;
-    border-radius: 50%;
-    opacity: .06;
-    background: #D4AF37;
-    animation: floatBlob 8s ease-in-out infinite;
-  }
-  .hero-blob.b1 { width: 260px; height: 260px; top: -60px; left: -60px; animation-delay: 0s; }
-  .hero-blob.b2 { width: 180px; height: 180px; bottom: -40px; right: 10%; animation-delay: 3s; }
-  .hero-blob.b3 { width: 120px; height: 120px; top: 40%; right: -30px; animation-delay: 5s; }
-  @keyframes floatBlob {
-    0%,100% { transform: translateY(0) scale(1); }
-    50% { transform: translateY(-20px) scale(1.06); }
-  }
-  .hero-tag {
-    display: inline-block;
-    background: rgba(212,175,55,.2);
-    border: 1px solid rgba(212,175,55,.4);
-    color: var(--gold);
-    font-size: .8rem;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    padding: 5px 16px;
-    border-radius: 50px;
-    margin-bottom: 22px;
-  }
-  .hero h1 {
-    font-family: var(--ff-head);
-    font-size: clamp(2rem, 6vw, 3.6rem);
-    font-weight: 700;
-    line-height: 1.18;
-    max-width: 780px;
-    margin: 0 auto 20px;
-  }
-  .hero h1 em { font-style: italic; color: var(--gold); }
-  .hero p {
-    font-size: clamp(.95rem, 2.5vw, 1.15rem);
-    max-width: 560px;
-    margin: 0 auto 36px;
-    opacity: .88;
-    font-weight: 300;
-  }
-  .hero-cta-wrap { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
-  .hero-stats {
-    display: flex; flex-wrap: wrap; gap: 28px; justify-content: center;
-    margin-top: 52px; padding-top: 40px;
-    border-top: 1px solid rgba(255,255,255,.12);
-  }
-  .stat-pill {
-    display: flex; align-items: center; gap: 10px;
-    background: rgba(255,255,255,.07);
-    border: 1px solid rgba(255,255,255,.12);
-    border-radius: 50px;
-    padding: 10px 20px;
-  }
-  .stat-pill .ico { font-size: 1.3rem; }
-  .stat-pill span { font-size: .88rem; opacity: .9; }
+/* ═══════════════════════════════════════════════
+   SECTIONS CONTROLLER
+═══════════════════════════════════════════════ */
+section { display: none; padding: 120px 5% 60px; min-height: 100vh; animation: fadeIn 0.8s ease forwards; }
+section.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* ── SECTION HEADER ────────────────────────── */
-  .sec-header { text-align: center; margin-bottom: 48px; }
-  .sec-label {
-    display: inline-block;
-    font-size: .78rem;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--gold-d);
-    font-weight: 500;
-    margin-bottom: 10px;
-  }
-  .sec-header h2 {
-    font-family: var(--ff-head);
-    font-size: clamp(1.7rem, 4vw, 2.5rem);
-    font-weight: 700;
-    color: var(--green);
-    line-height: 1.22;
-  }
-  .sec-header p { color: var(--muted); margin-top: 10px; font-size: .97rem; }
-  .divider-leaf {
-    display: block; width: 40px; height: 3px;
-    background: var(--gold);
-    border-radius: 4px;
-    margin: 14px auto 0;
-  }
+/* ═══════════════════════════════════════════════
+   HERO / HOME
+═══════════════════════════════════════════════ */
+.hero-content { text-align: center; max-width: 900px; margin: 0 auto; padding-top: 50px; }
+.hero-title { font-family:'Cormorant Garamond',serif; font-size: clamp(40px, 8vw, 90px); line-height: 1; margin-bottom: 20px; }
+.hero-title em { color: var(--gold); font-style: italic; }
 
-  /* ── PRODUCTS SECTION ──────────────────────── */
-  .products { padding: 80px 0; background: var(--cream); }
-  .products-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-  }
-  @media(min-width: 680px) {
-    .products-grid { grid-template-columns: repeat(3, 1fr); }
-  }
-  @media(min-width: 960px) {
-    .products-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    /* make the first card span full width on desktop for hero emphasis */
-    .products-grid .card:first-child { grid-column: 1 / -1; flex-direction: row; }
-    .products-grid .card:first-child .card-img { height: auto; min-height: 200px; flex: 0 0 42%; border-radius: var(--radius) 0 0 var(--radius); }
-    .products-grid .card:first-child .card-body { padding: 36px 32px; }
-    .products-grid .card:first-child .card-title { font-size: 1.4rem; }
-  }
-  .card {
-    background: #fff;
-    border-radius: var(--radius);
-    overflow: hidden;
-    box-shadow: var(--shadow);
-    display: flex; flex-direction: column;
-    transition: transform .22s, box-shadow .22s;
-    position: relative;
-  }
-  .card:hover { transform: translateY(-5px); box-shadow: 0 12px 36px rgba(45,90,39,.15); }
-  .card-badge {
-    position: absolute; top: 12px; left: 12px; z-index: 2;
-    background: var(--green);
-    color: #fff;
-    font-size: .7rem;
-    font-weight: 500;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    border-radius: 50px;
-  }
-  .card-img {
-    height: 150px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 3.2rem;
-    flex-shrink: 0;
-  }
-  .card:nth-child(1) .card-img { background: linear-gradient(135deg,#d6ecd3,#b5d9b0); }
-  .card:nth-child(2) .card-img { background: linear-gradient(135deg,#e8f5e2,#c9e8c2); }
-  .card:nth-child(3) .card-img { background: linear-gradient(135deg,#dff2da,#b8dab1); }
-  .card:nth-child(4) .card-img { background: linear-gradient(135deg,#e2f0de,#bfe0b8); }
-  .card:nth-child(5) .card-img { background: linear-gradient(135deg,#d8ecdc,#aed5b4); }
-  .card-body { padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; }
-  .card-label {
-    font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
-    color: var(--gold-d); font-weight: 500; margin-bottom: 6px;
-  }
-  .card-title {
-    font-family: var(--ff-head);
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--green);
-    line-height: 1.3;
-    margin-bottom: 8px;
-  }
-  .card-desc { font-size: .84rem; color: var(--muted); flex: 1; margin-bottom: 16px; }
-  .card-cta {
-    display: block;
-    background: var(--gold);
-    color: #1a1200;
-    text-align: center;
-    font-weight: 500;
-    font-size: .87rem;
-    padding: 11px 16px;
-    border-radius: 50px;
-    transition: background .2s, transform .18s, box-shadow .2s;
-    box-shadow: 0 3px 10px rgba(212,175,55,.3);
-  }
-  .card-cta:hover { background: var(--gold-d); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(212,175,55,.4); }
-  .card-cta .arrow { margin-left: 6px; }
+/* ═══════════════════════════════════════════════
+   E-BOOK PREMIUM SECTION (THE CROWN JEWEL)
+═══════════════════════════════════════════════ */
+.ebook-card {
+  background: linear-gradient(135deg, rgba(255,215,0,0.05) 0%, rgba(13,40,24,1) 100%);
+  border: 1px solid var(--gold);
+  border-radius: 24px;
+  display: flex; align-items: center; gap: 50px;
+  padding: 60px; margin-top: 50px;
+  box-shadow: 0 0 50px rgba(255,215,0,0.1);
+}
+.ebook-mockup {
+  width: 300px; height: 400px;
+  background: var(--gold);
+  border-radius: 5px 15px 15px 5px;
+  box-shadow: 20px 20px 60px rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--obsidian); font-family: 'Cormorant Garamond'; font-weight: 700; font-size: 30px; text-align: center; padding: 20px;
+}
+.buy-now {
+  background: var(--gold); color: var(--obsidian);
+  padding: 18px 40px; border-radius: 50px; font-weight: 700;
+  text-decoration: none; display: inline-block; margin-top: 20px;
+  transition: var(--transition);
+}
+.buy-now:hover { transform: scale(1.05); box-shadow: 0 0 30px var(--gold-glow); }
 
-  /* ── WHY SECTION ───────────────────────────── */
-  .why { padding: 80px 0; background: var(--bg); }
-  .why-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  @media(min-width: 600px) {
-    .why-grid { grid-template-columns: repeat(3, 1fr); }
-  }
-  .why-card {
-    background: var(--cream);
-    border: 1.5px solid rgba(45,90,39,.08);
-    border-radius: var(--radius);
-    padding: 32px 24px;
-    text-align: center;
-    transition: border-color .2s, transform .2s;
-    position: relative; overflow: hidden;
-  }
-  .why-card::before {
-    content: '';
-    position: absolute; top: 0; left: 0; right: 0; height: 3px;
-    background: linear-gradient(90deg, var(--green), var(--gold));
-    border-radius: var(--radius) var(--radius) 0 0;
-  }
-  .why-card:hover { border-color: var(--gold); transform: translateY(-4px); }
-  .why-icon {
-    width: 64px; height: 64px;
-    background: var(--green-xl);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.8rem;
-    margin: 0 auto 18px;
-  }
-  .why-card h3 {
-    font-family: var(--ff-head);
-    font-size: 1.2rem;
-    color: var(--green);
-    margin-bottom: 10px;
-  }
-  .why-card p { font-size: .88rem; color: var(--muted); }
+/* ═══════════════════════════════════════════════
+   BEGINNER'S HUB GRID
+═══════════════════════════════════════════════ */
+.content-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
+.article-card { background: var(--glass); padding: 30px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.05); transition: 0.3s; }
+.article-card:hover { border-color: var(--gold); transform: translateY(-5px); }
+.article-card h3 { color: var(--gold); margin-bottom: 15px; font-family: 'Cormorant Garamond'; font-size: 24px; }
 
-  /* ── TRUST BAR ─────────────────────────────── */
-  .trust { background: var(--green); padding: 40px 20px; text-align: center; }
-  .trust h3 {
-    font-family: var(--ff-head);
-    font-size: clamp(1.4rem, 4vw, 2rem);
-    color: #fff;
-    margin-bottom: 10px;
-  }
-  .trust p { color: rgba(255,255,255,.75); font-size: .92rem; max-width: 520px; margin: 0 auto 24px; }
-  .trust-icons { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-top: 28px; }
-  .trust-icon-item {
-    display: flex; align-items: center; gap: 8px;
-    background: rgba(255,255,255,.08);
-    border: 1px solid rgba(255,255,255,.15);
-    border-radius: 50px;
-    padding: 9px 18px;
-    color: rgba(255,255,255,.9);
-    font-size: .85rem;
-  }
+/* ═══════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════ */
+footer { text-align: center; padding: 60px; border-top: 1px solid rgba(255,215,0,0.1); opacity: 0.5; font-size: 12px; }
 
-  /* ── FOOTER ────────────────────────────────── */
-  footer {
-    background: #111c0f;
-    color: rgba(255,255,255,.6);
-    padding: 40px 20px 30px;
-    font-size: .82rem;
-    text-align: center;
-  }
-  .footer-logo {
-    font-family: var(--ff-head);
-    font-size: 1.4rem;
-    color: var(--gold);
-    margin-bottom: 18px;
-  }
-  .footer-disclaimer {
-    max-width: 680px; margin: 0 auto 18px;
-    line-height: 1.7;
-    color: rgba(255,255,255,.45);
-    font-size: .77rem;
-    border-top: 1px solid rgba(255,255,255,.08);
-    padding-top: 18px;
-  }
-  .footer-copy { color: rgba(255,255,255,.3); font-size: .74rem; }
-
-  /* ── SCROLL ANIMATIONS ─────────────────────── */
-  .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity .6s ease, transform .6s ease;
-  }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
+@media (max-width: 768px) {
+  .ebook-card { flex-direction: column; padding: 30px; text-align: center; }
+  .nav-links { display: none; } /* Mobile optimization needed later */
+}
 </style>
 </head>
 <body>
 
-<!-- NAV -->
 <nav>
-  <div class="container nav-inner">
-    <div class="nav-logo">
-      <span class="leaf">🌿</span> GrowHome
-    </div>
-    <a href="#products" class="btn-gold" style="font-size:.85rem;padding:10px 22px;">Shop Now →</a>
+  <div class="logo">VERDANT</div>
+  <div class="nav-links">
+    <a onclick="showSection('home')" id="link-home" class="active">Home</a>
+    <a onclick="showSection('academy')">Beginner's Hub</a>
+    <a onclick="showSection('shop')">Pro Tools</a>
+    <a onclick="showSection('ebook')" style="color: var(--gold); font-weight: 600;">The E-Book ($35)</a>
   </div>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-blob b1"></div>
-  <div class="hero-blob b2"></div>
-  <div class="hero-blob b3"></div>
-
-  <div class="container">
-    <p class="hero-tag">🌱 Smart Home Gardening</p>
-    <h1>Grow Your Own Food &amp;<br/><em>Cut Your Grocery Bills</em></h1>
-    <p>Enjoy fresh, organic harvests from your kitchen, balcony, or backyard — no experience needed. Start small, eat well, and take back control of what's on your plate.</p>
-    <div class="hero-cta-wrap">
-      <a href="#products" class="btn-gold" style="font-size:1rem;padding:16px 36px;">🌿 Start Your Garden</a>
-      <a href="#why" class="btn-outline" style="border-color:rgba(255,255,255,.4);color:#fff;">Learn Why It Works</a>
-    </div>
-
-    <div class="hero-stats">
-      <div class="stat-pill"><span class="ico">🥗</span><span>Fresh organic harvests year-round</span></div>
-      <div class="stat-pill"><span class="ico">💰</span><span>Reduce your grocery bills</span></div>
-      <div class="stat-pill"><span class="ico">🏡</span><span>Easy to start at home</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- PRODUCTS -->
-<section class="products" id="products">
-  <div class="container">
-    <div class="sec-header reveal">
-      <span class="sec-label">Our Curated Picks</span>
-      <h2>Everything You Need to Begin</h2>
-      <p>Handpicked essentials to launch your home garden with confidence.</p>
-      <span class="divider-leaf"></span>
-    </div>
-
-    <div class="products-grid">
-
-      <!-- Card 1 — Starter Kit (HERO card) -->
-      <div class="card reveal">
-        <span class="card-badge">⭐ Best Value</span>
-        <div class="card-img">🌱</div>
-        <div class="card-body">
-          <div class="card-label">Complete Bundle</div>
-          <div class="card-title">Main Starter Kit — All-in-One Home Garden Bundle</div>
-          <div class="card-desc">The perfect starting point. Includes everything you need to go from zero to your first harvest — seeds, soil, containers and a full beginner guide.</div>
-          <a href="[ضع رابط أمازون هنا]" class="card-cta" target="_blank" rel="noopener noreferrer">
-            Get the Starter Kit <span class="arrow">→</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Card 2 — Organic Seeds -->
-      <div class="card reveal">
-        <span class="card-badge">🌿 Organic</span>
-        <div class="card-img">🫘</div>
-        <div class="card-body">
-          <div class="card-label">Non-GMO Seeds</div>
-          <div class="card-title">Organic Seeds Variety Pack</div>
-          <div class="card-desc">A curated mix of high-yield vegetables and herbs. 100 % organic, non-GMO, and ready for indoor or outdoor growing.</div>
-          <a href="[ضع رابط أمازون هنا]" class="card-cta" target="_blank" rel="noopener noreferrer">
-            Shop Seeds <span class="arrow">→</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Card 3 — Garden Tools -->
-      <div class="card reveal">
-        <div class="card-img">🪴</div>
-        <div class="card-body">
-          <div class="card-label">Garden Essentials</div>
-          <div class="card-title">Essential Garden Tools Set</div>
-          <div class="card-desc">Ergonomic, durable tools for everyday planting, pruning, and harvesting. Built for beginners and seasoned growers alike.</div>
-          <a href="[ضع رابط أمازون هنا]" class="card-cta" target="_blank" rel="noopener noreferrer">
-            Shop Tools <span class="arrow">→</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Card 4 — Vertical Planters -->
-      <div class="card reveal">
-        <span class="card-badge">📐 Space-Saver</span>
-        <div class="card-img">🏗️</div>
-        <div class="card-body">
-          <div class="card-label">Vertical Growing</div>
-          <div class="card-title">Vertical Planter Towers</div>
-          <div class="card-desc">Maximize your harvest in minimal space. Ideal for balconies, walls, and small patios — stack upward, not outward.</div>
-          <a href="[ضع رابط أمازون هنا]" class="card-cta" target="_blank" rel="noopener noreferrer">
-            Shop Planters <span class="arrow">→</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Card 5 — Soil Nutrients -->
-      <div class="card reveal">
-        <div class="card-img">🌍</div>
-        <div class="card-body">
-          <div class="card-label">Soil Health</div>
-          <div class="card-title">Organic Soil Nutrients & Fertilizer</div>
-          <div class="card-desc">Feed your plants with natural, chemical-free nutrients. Boosts root strength and leads to richer, more flavorful harvests.</div>
-          <a href="[ضع رابط أمازون هنا]" class="card-cta" target="_blank" rel="noopener noreferrer">
-            Shop Nutrients <span class="arrow">→</span>
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- WHY HOME GARDENING -->
-<section class="why" id="why">
-  <div class="container">
-    <div class="sec-header reveal">
-      <span class="sec-label">Why It Works</span>
-      <h2>Three Reasons to Start Growing Today</h2>
-      <p>Home gardening isn't just a hobby — it's a lifestyle upgrade.</p>
-      <span class="divider-leaf"></span>
-    </div>
-
-    <div class="why-grid">
-      <div class="why-card reveal">
-        <div class="why-icon">🥦</div>
-        <h3>Healthy & Chemical-Free</h3>
-        <p>Grow real, organic food you can trust — no pesticides, no preservatives, no mystery ingredients. Just pure nutrition straight from your garden to your plate.</p>
-      </div>
-
-      <div class="why-card reveal">
-        <div class="why-icon">💸</div>
-        <h3>Reduce Your Grocery Bills</h3>
-        <p>Fresh produce costs add up fast. Growing your own herbs, vegetables, and greens at home means spending less at the supermarket every single week.</p>
-      </div>
-
-      <div class="why-card reveal">
-        <div class="why-icon">🌱</div>
-        <h3>Easy to Start at Home</h3>
-        <p>You don't need a backyard or a green thumb. Whether you have a windowsill, a balcony, or a spare corner, you can start growing food today — no experience required.</p>
+<section id="home" class="active">
+  <div class="hero-content">
+    <h1 class="hero-title">Elevate Your <em>Green</em> Intelligence.</h1>
+    <p>The ultimate destination for modern gardening. From absolute beginners to professional cultivators.</p>
+    <div class="ebook-card">
+      <div class="ebook-mockup">THE MASTERMIND GARDENER</div>
+      <div class="info">
+        <h2 style="font-size: 32px; margin-bottom: 10px;">The Mastermind Gardener</h2>
+        <p>My exclusive 2026 guide to self-improvement through nature. Learn the logic of growth.</p>
+        <a href="YOUR_GUMROAD_LINK" class="buy-now">Get the Copy — $35</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- TRUST / CTA BANNER -->
-<section class="trust">
-  <div class="container">
-    <h3>Ready to Grow Your Own Food?</h3>
-    <p>Join thousands of home growers who are eating fresher, spending smarter, and living greener.</p>
-    <a href="#products" class="btn-gold" style="font-size:1rem;padding:15px 38px;">🌿 Shop the Full Collection</a>
-    <div class="trust-icons">
-      <div class="trust-icon-item">✅ Organic &amp; Non-GMO</div>
-      <div class="trust-icon-item">📦 Ships to Your Door</div>
-      <div class="trust-icon-item">⭐ Top-Rated on Amazon</div>
-      <div class="trust-icon-item">🏡 Perfect for Beginners</div>
+<section id="academy">
+  <h2 class="hero-title" style="text-align:center">Beginner's <em>Academy</em></h2>
+  <div class="content-grid">
+    <div class="article-card">
+      <h3>Soil Mastery 101</h3>
+      <p>Everything you need to know about pH levels and organic nutrients to keep your plants alive.</p>
+    </div>
+    <div class="article-card">
+      <h3>Light Science</h3>
+      <p>Understanding LUX and Spectrum. How to grow indoors without sun like a pro.</p>
+    </div>
+    <div class="article-card">
+      <h3>Watering Logic</h3>
+      <p>Stop overwatering. The analytical approach to hydration and root health.</p>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
+<section id="shop">
+  <h2 class="hero-title" style="text-align:center">Professional <em>Gear</em></h2>
+  <div class="content-grid">
+    <p style="text-align: center; grid-column: 1/-1;">[Your Amazon Affiliate Products Load Here...]</p>
+  </div>
+</section>
+
+<section id="ebook">
+  <div class="hero-content">
+    <h2 class="hero-title">Why This <em>E-Book?</em></h2>
+    <p style="max-width: 600px; margin: 0 auto 40px;">This isn't just about plants. It's about the psychology of discipline, patience, and building an ecosystem that thrives. At $35, it's an investment in your mental and environmental growth.</p>
+    <a href="YOUR_GUMROAD_LINK" class="buy-now" style="font-size: 20px;">Secure Your Copy Now</a>
+  </div>
+</section>
+
 <footer>
-  <div class="footer-logo">🌿 GrowHome</div>
-  <div class="footer-disclaimer">
-    <strong style="color:rgba(255,255,255,.55);">Affiliate Disclosure:</strong>
-    This page contains affiliate links. As an Amazon Associate, we earn a small commission from qualifying purchases at no additional cost to you. We only recommend products we genuinely believe will help you on your home gardening journey. Thank you for supporting GrowHome!
-  </div>
-  <div class="footer-copy">© 2025 GrowHome. All rights reserved. | Built for Food Self-Sufficiency &amp; Smart Savings.</div>
+  <p>© 2026 VERDANT SUPPLY CO. | Designed for the Modern Architect</p>
 </footer>
 
 <script>
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 80);
-        io.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  reveals.forEach(el => io.observe(el));
+function showSection(id) {
+  // Hide all sections
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  // Deactivate all links
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  
+  // Show target
+  document.getElementById(id).classList.add('active');
+  // Scroll to top
+  window.scrollTo(0,0);
+}
+
+// Simple logic to highlight active link
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', function() {
+    document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
 </script>
 
 </body>
